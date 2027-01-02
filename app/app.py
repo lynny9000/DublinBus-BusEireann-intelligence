@@ -4,6 +4,7 @@ import json
 import streamlit as st
 import streamlit.components.v1 as components
 
+from streamlit_autorefresh import st_autorefresh
 from databricks import sql
 from databricks.sdk.core import Config
 
@@ -12,6 +13,8 @@ st.set_page_config(
     page_title="Dublin Bus & Bus Éireann Intelligence",
     layout="wide"
 )
+
+st_autorefresh(interval=60000, key="bus_map_refresh")
 
 
 st.markdown("""
